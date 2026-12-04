@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Loc Me Digi-Map logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14a3a8"/>
+      <stop offset="1" stop-color="#0a3d4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#g)"/>
+  <!-- folded map -->
+  <path d="M22 84 L44 74 L66 84 L98 70 L98 96 L66 108 L44 98 L22 108 Z" fill="#f4e9d8" opacity=".18"/>
+  <path d="M44 74 V98 M66 84 V108" stroke="#f4e9d8" stroke-opacity=".35" stroke-width="2"/>
+  <!-- pin -->
+  <path d="M60 14c-18.5 0-32 13.6-32 30.6 0 21.5 25 42.4 30 46.6a3 3 0 0 0 4 0c5-4.2 30-25.1 30-46.6C92 27.6 78.5 14 60 14z" fill="#ff6b4a"/>
+  <circle cx="60" cy="44" r="15" fill="#f4e9d8"/>
+  <!-- compass needle -->
+  <path d="M60 33 L66 47 L60 44 L54 47 Z" fill="#0a3d4a"/>
+  <circle cx="60" cy="44" r="2.2" fill="#ff6b4a"/>
+</svg>

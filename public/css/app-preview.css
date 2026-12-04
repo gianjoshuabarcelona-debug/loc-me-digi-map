@@ -1,0 +1,138 @@
+/* phone frame (closed size comes from .phone-slot in stage.css) */
+.phone{position:relative;width:100%;height:100%;background:linear-gradient(110deg,#68746d 0%,var(--frame) 8%,#18211c 50%,var(--frame) 92%,#909990 100%);border-radius:11.5% / 5.7%;padding:8px;box-shadow:0 36px 64px -28px rgba(24,37,30,.38),0 0 0 1px #151c18,0 0 0 2px var(--frame-edge),inset 0 0 0 1px rgba(255,255,255,.34);cursor:pointer}
+.phone:not(.is-opening):hover{transform:translateY(-4px)}
+.phone:not(.is-opening):focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+/* iPhone 13 notch: wide, attached to the top edge, with speaker slit and camera */
+.phone-notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:34%;height:7.1%;max-height:27px;background:#090d0b;border-radius:0 0 18px 18px;z-index:5;box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.phone-notch::before{content:"";position:absolute;left:50%;top:7px;width:34%;height:4px;transform:translateX(-50%);border-radius:3px;background:linear-gradient(#647068,#28312c)}
+.phone-notch::after{content:"";position:absolute;right:16%;top:6px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#527867 0 16%,#19221d 42%,#050706 72%);box-shadow:0 0 0 1px #242b26}
+.screen{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden;background:var(--base);font-size:14px;color:var(--on-base)}
+.ico{margin-right:.4rem;font-weight:700}
+
+/* map layer (Leaflet lives here) */
+.map-layer{position:absolute;inset:0 0 56px 0;z-index:0;background:#dcebe4}
+
+/* views: stacked above the map, bottom nav stays visible */
+.view{position:absolute;inset:0 0 56px 0;z-index:2;opacity:0;pointer-events:none;transform:translateX(14px);transition:opacity .3s,transform .3s;background:var(--base);overflow:hidden}
+.view.active{opacity:1;pointer-events:auto;transform:none}
+.view[data-view="map"]{background:transparent}
+.view[data-view="map"].active{pointer-events:none}
+.view[data-view="map"].active .search-bar{pointer-events:auto}
+.search-bar{position:absolute;top:44px;left:14px;right:14px;background:var(--bone-soft);padding:.65rem .9rem;border-radius:14px;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);color:#44594c;font-size:13px;z-index:3;cursor:pointer}
+
+/* open state: search bar centred at the top, clear of the close button */
+.phone.is-full .search-bar{top:16px;left:50%;right:auto;width:min(420px,calc(100% - 140px));transform:translateX(-50%)}
+@media (min-width:760px){
+  .phone.is-full .view:not([data-view="map"]){top:16px;left:16px;bottom:72px;right:auto;width:380px;border-radius:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}
+}
+/* phones: panels become a bottom sheet so the map and route stay visible above it */
+@media (max-width:759.98px){
+  .phone.is-full .view:not([data-view="map"]){top:auto;height:50%;border-radius:18px 18px 0 0;box-shadow:0 -12px 40px -16px rgba(0,0,0,.4)}
+}
+
+/* close button (shown only when open, see stage.css) */
+.close-btn{position:absolute;top:14px;right:14px;z-index:4;width:40px;height:40px;border-radius:50%;border:0;background:var(--bone-soft);color:var(--teal);font:inherit;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 6px 16px -6px rgba(0,0,0,.4);display:none;place-items:center}
+
+/* bottom nav */
+.bottom-nav{position:absolute;left:0;right:0;bottom:0;height:56px;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);background:var(--base-deep);box-shadow:0 -4px 14px -8px rgba(0,0,0,.4)}
+.nav-btn{border:0;border-top:3px solid transparent;background:none;font:inherit;font-size:.82rem;font-weight:600;color:var(--on-base-2);cursor:pointer}
+.nav-btn.active{color:var(--bone-soft);border-top-color:var(--bone)}
+
+/* app views */
+.app-bar{background:var(--base-deep);color:var(--bone-soft);padding:44px 18px 14px;font-family:var(--font-d);font-weight:700;font-size:1.25rem}
+.search-field{display:flex;align-items:center;margin:12px 14px;background:var(--base-2);border-radius:12px;padding:.5rem .8rem}
+.search-field input{border:0;background:transparent;flex:1;font:inherit;outline:0;min-width:0;color:var(--on-base);color-scheme:dark}
+.search-field input::placeholder{color:var(--on-base-2);opacity:1}
+.voice-search{flex:none;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:9px;background:rgba(255,255,255,.1);color:var(--bone-soft);cursor:pointer;transition:background .2s,color .2s}
+.voice-search svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.voice-search:hover,.voice-search.is-listening{background:var(--bone);color:var(--base)}
+.voice-search:disabled{opacity:.6;cursor:default}
+.voice-status{margin:-5px 18px 10px;color:var(--on-base-2);font-size:.76rem;line-height:1.4}
+.dest-list{list-style:none;padding:0 14px;display:grid;gap:10px;overflow-y:auto;max-height:calc(100% - 150px)}
+.dest-group-heading{grid-column:1/-1;margin:8px 2px 0;padding:5px 2px 2px;border-bottom:1px solid var(--base-3);color:var(--on-base-2);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase}
+.dest-group-heading h3{margin:0;font:inherit}
+.dest-item{display:flex;gap:.7rem;align-items:center;padding:.6rem;border-radius:14px;background:var(--base-2);cursor:pointer;border:0;width:100%;text-align:left;font:inherit;color:inherit;transition:background .2s}
+.dest-item:hover{background:var(--base-3)}
+.thumb{flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:1.5rem}
+.dest-item b{display:block;font-family:var(--font-d);font-size:.98rem}
+.dest-item small{color:var(--on-base-2)}
+.empty{padding:1rem 18px;color:var(--on-base-2);font-size:.9rem}
+.hero-img{height:190px;display:grid;place-items:center;font-size:4rem}
+.details-body{padding:16px 18px}
+.details-body h4{font-size:1.35rem;margin:.4rem 0}
+.details-body p{color:var(--on-base-2);font-size:.92rem;line-height:1.5}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;background:var(--bone);color:var(--teal);padding:.2rem .6rem;border-radius:999px}
+.meta{display:flex;gap:.5rem;margin:.8rem 0;flex-wrap:wrap}
+.meta span{font-size:.78rem;background:var(--base-2);padding:.25rem .6rem;border-radius:999px}
+.btn-row{display:flex;gap:.6rem;margin-top:1rem}
+.app-btn{flex:1;background:var(--bone);color:var(--base);border:2px solid var(--bone);padding:.7rem;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;transition:.2s}
+.app-btn:hover{filter:brightness(.93)}
+.app-btn.outline{background:transparent;color:var(--bone)}
+.app-btn.outline.saved{background:var(--bone);color:var(--base)}
+.steps{margin:.8rem 0 1rem 1.1rem;font-size:.88rem;color:var(--on-base-2);display:grid;gap:.35rem}
+.steps li small{color:var(--on-base-2);margin-left:.4rem;white-space:nowrap}
+
+/* directions: travel mode, route status, scrollable steps */
+.view[data-view="directions"] .details-body{height:100%;overflow-y:auto;overscroll-behavior:contain}
+.mode-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.8rem}
+.mode-btn{border:0;background:var(--base-2);color:var(--on-base-2);font:inherit;font-size:.85rem;font-weight:600;padding:.45rem .5rem;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.mode-btn.active{background:var(--bone);color:var(--base)}
+.route-note{font-size:.8rem;color:#f0c36a;margin-top:.5rem}
+#rGoogle{display:block;text-align:center;text-decoration:none;margin-top:.6rem}
+
+/* Leaflet markers and labels */
+.map-pin span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid var(--gold);font-size:17px;line-height:1;box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.map-you span{position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:var(--river);border:3px solid #fff;box-shadow:0 0 0 8px rgba(11,120,181,.25)}
+.leaflet-tooltip.pin-label{background:var(--bone-soft);border:0;border-radius:999px;padding:.25rem .6rem;font-family:var(--font-b);font-size:12px;font-weight:600;color:var(--ink);box-shadow:0 4px 12px -4px rgba(0,0,0,.35)}
+.leaflet-tooltip.pin-label::before{display:none}
+#map .leaflet-pane>svg path.leaflet-interactive:focus:not(:focus-visible){outline:none}
+.leaflet-control-attribution{font-size:10px;color:var(--ink-2);background:rgba(255,255,255,.85)}
+.phone:not(.is-full) .leaflet-control-attribution,
+.phone:not(.is-full) .leaflet-control-zoom,
+.phone:not(.is-full) .pin-label,
+.map-layer.no-labels .pin-label{display:none}
+.phone.is-full .leaflet-control-zoom{margin-top:64px;margin-right:14px}
+
+/* hide the time pill when there is no time (straight-line fallback) */
+.meta span:empty{display:none}
+
+/* search anywhere and chosen spot */
+.map-pin--pick span{border-color:var(--river)}
+.more-search{display:block;width:calc(100% - 28px);margin:10px 14px 0;border:2px solid var(--bone);background:transparent;color:var(--bone);font:inherit;font-weight:600;padding:.6rem;border-radius:12px;cursor:pointer;text-align:center}
+.more-search:disabled{opacity:.7;cursor:progress}
+
+/* Keep the map calm at a distance; reveal curated pins on hover, focus or selection. */
+.map-pin{display:grid;place-items:center}
+.map-layer.is-far .map-pin:not(.map-pin--pick) span{opacity:0;transform:scale(.25);transition:opacity .16s ease,transform .16s ease}
+.map-layer.is-far .map-pin:not(.map-pin--pick):hover span,
+.map-layer.is-far .map-pin:not(.map-pin--pick):focus-visible span,
+.map-layer.is-far .map-pin:not(.map-pin--pick):active span,
+.map-layer.is-far .map-pin:not(.map-pin--pick).map-pin--active span,
+.map-layer.is-far .map-pin:not(.map-pin--pick).map-pin--search-match span{opacity:1;transform:scale(1)}
+.map-pin--search-match span{outline:2px solid var(--gold);outline-offset:2px}
+
+/* other places in town (smaller, bone ring) */
+.map-pin--extra span{border-width:2px;border-color:var(--bone-soft)}
+
+/* details: scrolls when photos make it long; photos strip with credits */
+.view[data-view="details"]{overflow-y:auto;overscroll-behavior:contain}
+.photos{display:flex;gap:8px;overflow-x:auto;margin-top:.8rem;padding-bottom:4px}
+.photos:empty{display:none}
+.photos figure{flex:none;width:200px}
+.photos img{display:block;width:200px;height:130px;object-fit:cover;border-radius:12px;background:var(--base-2)}
+.photos figcaption{font-size:.7rem;color:var(--on-base-2);margin-top:2px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.details-body a{color:var(--bone)}
+.details-body .info-note{font-size:.75rem;color:var(--on-base-2);margin-top:.5rem}
+
+/* other places failed to load: small note with a retry */
+.places-note{position:absolute;left:14px;bottom:12px;z-index:3;max-width:min(300px,80%);background:var(--bone-soft);color:var(--ink);font-size:13px;padding:.45rem .8rem;border-radius:12px;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);pointer-events:none}
+.view[data-view="map"].active .places-note{pointer-events:auto}
+.places-note button{border:0;background:none;color:var(--action);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+.phone:not(.is-full) .places-note{display:none}
+
+/* Barangay name labels on the map: bone chip, clickable, hidden when zoomed far out */
+.brgy-label span{position:absolute;left:0;top:0;display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;padding:2px 8px;border-radius:999px;background:var(--bone-soft);color:var(--ink);font:600 12px/1.4 inherit;border:1px solid var(--base);box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer}
+.brgy-label span:hover{background:var(--bone)}
+.brgy-label--inactive{display:none}
+.municipality-label span{transform:translate(-50%,-180%);background:var(--base-deep);color:var(--bone-soft);border:2px solid var(--bone-soft);font-weight:700}
+.map-layer.is-out .brgy-label:not(.municipality-label):not(.brgy-label--active),#map.is-out .brgy-label:not(.municipality-label):not(.brgy-label--active){display:none}

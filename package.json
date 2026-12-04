@@ -1,0 +1,26 @@
+{
+  "name": "loc-me-digi-map",
+  "version": "1.0.0",
+  "description": "Loc Me Digi-Map: An Online Navigation and Digital Mapping Web App for San Vicente, Camarines Norte (project website)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "test": "node --test",
+    "check": "node --env-file-if-exists=.env scripts/check-live.js",
+    "clip:barangays": "node scripts/clip-barangays.js",
+    "db:reset": "node -e \"require('fs').rmSync('data/locme.db', { force: true })\""
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "express": "^5.3.0",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "polygon-clipping": "^0.15.7"
+  }
+}

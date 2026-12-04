@@ -1,0 +1,31 @@
+:root{
+  --ink:#17251f;
+  --ink-2:#53635a;
+  --teal:#0b3b2c;
+  --sea:#1f7a58;
+  --sea-soft:#dbe8da;
+  --sand:#ddd5c0;
+  --paper:#f3f0e7;
+  --action:#0a5a40;
+  --gold:#d99a00;
+  --bone:#f3f0e7;
+  --bone-soft:#fbfaf6;
+  --base:#0b4533;
+  --base-2:#11573f;
+  --base-3:#176a4c;
+  --base-deep:#082e22;
+  --on-base:#f3eedf;
+  --on-base-2:#bccdc0;
+  --frame:#29352f;
+  --frame-edge:#7d8981;
+  --river:#0b78b5;
+  --font-d:'Bricolage Grotesque',system-ui,sans-serif;
+  --font-b:'Instrument Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.7,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:var(--font-b);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;min-height:100dvh;background-color:var(--bone);background-image:linear-gradient(rgba(251,250,246,.34),rgba(251,250,246,.34)),url("../assets/bone-bottle-marble.svg");background-position:center,center;background-size:cover,cover;background-attachment:fixed,fixed}
+img{max-width:100%;display:block}
+h4{font-family:var(--font-d);line-height:1.1;letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}

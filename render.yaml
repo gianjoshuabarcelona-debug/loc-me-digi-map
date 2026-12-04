@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: loc-me-digi-map
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: ORS_API_KEY
+        sync: false   # paste the key in the Render dashboard, never in this file

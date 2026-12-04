@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loc Me Digi-Map</title>
+  <meta name="description" content="Loc Me Digi-Map: web map of San Vicente, Camarines Norte.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/stage.css">
+  <link rel="stylesheet" href="css/app-preview.css">
+  <link rel="stylesheet" href="css/phone-body.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="topbar">
+  <img src="assets/logo.svg" alt="" width="32" height="32">
+  <span>Loc Me <b>Digi-Map</b></span>
+</header>
+
+<div class="stage">
+  <aside class="landing-copy landing-intro" aria-labelledby="introTitle">
+    <svg class="landing-pin" viewBox="0 0 48 60" width="44" height="55" aria-hidden="true" focusable="false">
+      <path d="M24 2C13 2 4.5 10.3 4.5 20.8 4.5 34 24 58 24 58s19.5-24 19.5-37.2C43.5 10.3 35 2 24 2Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="24" cy="21" r="7" fill="currentColor"/>
+    </svg>
+    <p class="landing-eyebrow">Your digital guide to explore</p>
+    <h1 id="introTitle">San Vicente, Camarines&nbsp;Norte</h1>
+    <p class="landing-lead">Discover San Vicente, Camarines Norte through a digital mapping experience designed to make exploring local places and finding your way easier.</p>
+  </aside>
+  <div class="phone-slot is-back" id="phoneSlot">
+    <div class="phone-shadow" aria-hidden="true"></div>
+    <div class="phone-flip" id="phoneFlip">
+    <i class="phone-btn phone-btn--power" aria-hidden="true"></i>
+    <i class="phone-btn phone-btn--mute" aria-hidden="true"></i>
+    <i class="phone-btn phone-btn--vol-up" aria-hidden="true"></i>
+    <i class="phone-btn phone-btn--vol-down" aria-hidden="true"></i>
+    <div class="phone-back" aria-hidden="true"><span class="phone-cam"></span><span class="phone-mark"></span></div>
+    <div class="phone" id="phone" role="button" tabindex="0" aria-label="Open the Loc Me Digi-Map map">
+      <div class="phone-notch"></div>
+      <div class="screen" id="screen">
+
+        <div class="map-layer" id="map"></div>
+        <button class="close-btn" id="closeBtn" type="button" aria-label="Back to phone">&#x2715;</button>
+
+        <!-- MAP -->
+        <div class="view active" data-view="map">
+          <div class="search-bar" data-go="explore" role="button" tabindex="0"><span class="ico">&#x2315;</span> Search destinations&hellip;</div>
+          <p class="places-note" id="placesNote" role="status" hidden>Couldn't load the other places in town. <button type="button" id="placesRetry">Try again</button></p>
+        </div>
+
+        <!-- EXPLORE -->
+        <div class="view" data-view="explore">
+          <div class="app-bar">All destinations</div>
+          <div class="search-field">
+            <span class="ico" aria-hidden="true">&#x2315;</span>
+            <input type="search" id="destSearch" placeholder="Search destinations" aria-label="Search destinations" autocomplete="off">
+            <button type="button" class="voice-search" id="voiceSearch" aria-label="Search by voice" title="Search by voice" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg>
+            </button>
+          </div>
+          <p class="voice-status" id="voiceStatus" role="status" aria-live="polite" hidden></p>
+          <ul class="dest-list" id="destList"></ul>
+          <p class="empty" id="destEmpty" hidden>No matching destination.</p>
+          <button class="more-search" id="destMore" type="button" hidden></button>
+          <p class="empty" id="searchNote" role="status" hidden></p>
+        </div>
+
+        <!-- DETAILS -->
+        <div class="view" data-view="details">
+          <div class="hero-img" id="dImg"></div>
+          <div class="details-body">
+            <span class="tag" id="dTag"></span>
+            <h4 id="dName"></h4>
+            <p id="dDesc"></p>
+            <p id="dWiki" hidden></p>
+            <div class="photos" id="dPhotos"></div>
+            <p class="info-note" id="dInfo" role="status" hidden></p>
+            <div class="meta"><span id="dDist"></span></div>
+            <div class="btn-row">
+              <button class="app-btn outline" id="dFav">&#x2661; Save</button>
+              <button class="app-btn" data-go="directions">Directions</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAVORITES -->
+        <div class="view" data-view="favorites">
+          <div class="app-bar">Saved places</div>
+          <ul class="dest-list" id="favList"></ul>
+          <p class="empty" id="favEmpty">Nothing saved yet. Open a destination and tap Save.</p>
+        </div>
+
+        <!-- DIRECTIONS -->
+        <div class="view" data-view="directions"><div class="details-body">
+          <h4 id="rName"></h4>
+          <div class="mode-switch" id="modeSwitch" role="group" aria-label="Travel mode">
+            <button type="button" class="mode-btn active" data-mode="driving" aria-pressed="true">Drive</button>
+            <button type="button" class="mode-btn" data-mode="walking" aria-pressed="false">Walk</button>
+            <button type="button" class="mode-btn" data-mode="cycling" aria-pressed="false">Cycle</button>
+          </div>
+          <div class="meta"><span id="rDist"></span><span id="rTime"></span></div>
+          <p class="route-note" id="rNote" hidden></p>
+          <a class="app-btn outline" id="rGoogle" target="_blank" rel="noopener" hidden>Open in Google Maps</a>
+          <ol class="steps" id="rSteps"></ol>
+          <button class="app-btn" data-go="map" type="button">Back to map</button>
+        </div></div>
+
+        <nav class="bottom-nav" id="bottomNav" aria-label="App">
+          <button type="button" class="nav-btn active" data-screen="map">Map</button>
+          <button type="button" class="nav-btn" data-screen="explore">Explore</button>
+          <button type="button" class="nav-btn" data-screen="favorites">Favorites</button>
+        </nav>
+
+      </div>
+    </div>
+    </div>
+  </div>
+  <aside class="landing-copy landing-features" aria-labelledby="featTitle">
+    <p class="landing-eyebrow">What it is for</p>
+    <h2 id="featTitle">One map for the whole municipality</h2>
+    <p class="landing-lead">Loc Me Digi-Map helps residents and visitors find places in San Vicente and get there. Turn the phone over to try it.</p>
+  </aside>
+  <p class="hint" id="hint">Tap the phone to pick it up</p>
+</div>
+
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

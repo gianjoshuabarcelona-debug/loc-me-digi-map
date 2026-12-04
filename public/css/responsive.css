@@ -1,0 +1,7 @@
+@media (max-width:520px){
+  .phone-slot{width:min(300px,86vw)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}

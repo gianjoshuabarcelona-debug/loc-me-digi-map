@@ -1,0 +1,237 @@
+[
+  {
+    "id": 4,
+    "name": "St. Vincent Ferrer Parish Church",
+    "tag": "Heritage",
+    "barangays": ["Poblacion District I", "Silangan (likely)"],
+    "desc": "The parish church of San Vicente in Poblacion. Its location is most likely Silangan (Poblacion District I), based on its proximity to Silangan Barangay Hall.",
+    "lat": 14.1061752,
+    "lng": 122.8730105
+  },
+  {
+    "id": 5,
+    "name": "San Vicente Public Market",
+    "tag": "Market",
+    "barangays": ["Poblacion (district unconfirmed)", "Kanluran (possible)", "Silangan (possible)"],
+    "desc": "The public market near P. Moreno Street in Poblacion, between Kanluran and Silangan. Its exact barangay is unconfirmed.",
+    "lat": 14.1041188,
+    "lng": 122.8714025
+  },
+  {
+    "id": 6,
+    "name": "San Vicente Rural Health Unit",
+    "tag": "Health",
+    "barangays": ["Poblacion District I", "Silangan"],
+    "desc": "The town rural health unit on Tandang Sora Street in Barangay Silangan (Poblacion District I).",
+    "lat": 14.1057031,
+    "lng": 122.874293
+  },
+  {
+    "id": 7,
+    "name": "San Vicente Central School",
+    "tag": "School",
+    "barangays": ["Poblacion District I", "Silangan", "Barangay 1"],
+    "desc": "San Vicente Central School in Poblacion District I, also known as Silangan or Barangay 1.",
+    "lat": 14.1065842,
+    "lng": 122.8753319
+  },
+  {
+    "id": 8,
+    "name": "San Vicente Public Cemetery",
+    "tag": "Landmark",
+    "barangays": ["Poblacion (district unconfirmed)"],
+    "desc": "The town public cemetery in the Poblacion area, south of the parish church along P. Moreno Street. Its specific barangay is unconfirmed.",
+    "lat": 14.1038229,
+    "lng": 122.8728488
+  },
+  {
+    "id": 9,
+    "name": "San Vicente Municipal Hall",
+    "tag": "Government",
+    "barangays": ["Poblacion District II", "Kanluran", "Barangay 2"],
+    "desc": "The municipal hall of San Vicente in Kanluran (Poblacion District II), beside the parish church.",
+    "lat": 14.1066813,
+    "lng": 122.873037
+  },
+  {
+    "id": 10,
+    "name": "San Vicente Police Station",
+    "tag": "Government",
+    "barangays": ["Man-Ogob", "Poblacion (pin conflict)"],
+    "desc": "A government services listing reports the police station in Man-Ogob, but its current map pin is near Poblacion. Verify the address before routing.",
+    "lat": 14.1024638,
+    "lng": 122.8713531
+  },
+  {
+    "id": 11,
+    "name": "San Vicente Municipal Tricycle Terminal",
+    "tag": "Transport",
+    "barangays": ["San Jose", "Iraya Norte"],
+    "desc": "The public transport terminal on San Jose Road in San Jose (Iraya Norte), next to the public market.",
+    "lat": 14.104177,
+    "lng": 122.8714519
+  },
+  {
+    "id": 12,
+    "name": "Kanluran Barangay Hall",
+    "tag": "Government",
+    "barangays": ["Poblacion District II", "Kanluran", "Barangay 2"],
+    "desc": "Barangay hall of Kanluran (Poblacion District II / Barangay 2).",
+    "lat": 14.1075909,
+    "lng": 122.8718507
+  },
+  {
+    "id": 13,
+    "name": "Silangan Barangay Hall",
+    "tag": "Government",
+    "barangays": ["Poblacion District I", "Silangan", "Barangay 1"],
+    "desc": "Barangay hall of Silangan (Poblacion District I / Barangay 1).",
+    "lat": 14.1055957,
+    "lng": 122.874482
+  },
+  {
+    "id": 14,
+    "name": "Man-Ogob Barangay Hall",
+    "tag": "Government",
+    "barangays": ["Man-Ogob"],
+    "desc": "Barangay hall of Man-Ogob.",
+    "lat": 14.1064541,
+    "lng": 122.8825254
+  },
+  {
+    "id": 15,
+    "name": "Mananap Falls",
+    "tag": "Nature",
+    "barangays": ["San Jose", "Fabrica"],
+    "desc": "A series of cascades in the Mananap River area. Sources place the falls near Fabrica and San Jose; confirm the local trail access before visiting.",
+    "lat": 14.1,
+    "lng": 122.866667
+  },
+  {
+    "id": 16,
+    "name": "Mananap Canyoneering Adventure",
+    "tag": "Adventure",
+    "barangays": ["San Jose", "Iraya Sur"],
+    "desc": "An eco-adventure in the Mananap River system near San Jose and Iraya Sur. Approximate vicinity pin; confirm the operator and launch point before routing.",
+    "lat": 14.1,
+    "lng": 122.87
+  },
+  {
+    "id": 17,
+    "name": "Abasig-Matogdon-Mananap Natural Biotic Area",
+    "tag": "Nature",
+    "barangays": ["Fabrica", "Iraya Sur", "San Jose"],
+    "accessMode": "hiking",
+    "desc": "A protected watershed and biodiversity area spanning Fabrica, Iraya Sur, San Jose, and neighboring municipalities. The supplied approximate regional pin falls outside the saved San Vicente boundary. Any dashed connector to this pin is an approximate off-road access segment, not a verified trail; confirm access locally.",
+    "lat": 14.041827,
+    "lng": 122.793721
+  },
+  {
+    "id": 18,
+    "name": "El Tugawe De Mananap Resort",
+    "tag": "Resort",
+    "barangays": ["San Jose", "Iraya Norte"],
+    "desc": "A resort near the Mananap River in San Jose (Iraya Norte), a base for visiting the falls. Pin resolved from the supplied short Plus Code using San Vicente town center; verify the entrance before routing.",
+    "lat": 14.0631625,
+    "lng": 122.853578125
+  },
+  {
+    "id": 19,
+    "name": "LYZA Resort",
+    "tag": "Resort",
+    "barangays": ["San Jose"],
+    "desc": "A pool resort reported in Purok 6, San Jose. This is an approximate area pin based on the supplied municipal coordinates, not a verified entrance; confirm the exact location before routing.",
+    "lat": 14.104576,
+    "lng": 122.887408
+  },
+  {
+    "id": 20,
+    "name": "Mananap ATV Adventure",
+    "tag": "Adventure",
+    "barangays": ["San Jose"],
+    "desc": "ATV trips over trails around Mananap. The supplied short Plus Code resolves to San Jose using San Vicente town center; confirm the staging point with the operator.",
+    "lat": 14.0750625,
+    "lng": 122.8668125
+  },
+  {
+    "id": 21,
+    "name": "Iglesia ni Cristo (INC)",
+    "tag": "Worship",
+    "barangays": ["Poblacion District I", "Silangan"],
+    "desc": "Iglesia ni Cristo in Poblacion District I (Silangan).",
+    "lat": 14.10508,
+    "lng": 122.87377
+  },
+  {
+    "id": 22,
+    "name": "The Church of Jesus Christ of Latter-day Saints (Cabanbanan)",
+    "tag": "Worship",
+    "barangays": ["Cabanbanan"],
+    "desc": "Church on F. Zano Street in Cabanbanan. Exact coordinates were not provided, so this pin uses the barangay reference center; verify the location before routing.",
+    "lat": 14.11777,
+    "lng": 122.88564
+  },
+  {
+    "id": 23,
+    "name": "Bernardo Olis Elementary School (Fabrica ES)",
+    "tag": "School",
+    "barangays": ["Fabrica"],
+    "desc": "Bernardo Olis Elementary School, also known as Fabrica Elementary School.",
+    "lat": 14.07326,
+    "lng": 122.85286
+  },
+  {
+    "id": 24,
+    "name": "V. Orendain Elementary School",
+    "tag": "School",
+    "barangays": ["Calabagas"],
+    "desc": "Elementary school in Calabagas, near Asdum.",
+    "lat": 14.12048,
+    "lng": 122.87388
+  },
+  {
+    "id": 25,
+    "name": "Fabrica High School",
+    "tag": "School",
+    "barangays": ["Fabrica"],
+    "desc": "High school in Barangay Fabrica.",
+    "lat": 14.0741,
+    "lng": 122.85886
+  },
+  {
+    "id": 26,
+    "name": "Froilan Lopez High School",
+    "tag": "School",
+    "barangays": ["Man-Ogob"],
+    "desc": "High school in Barangay Man-Ogob.",
+    "lat": 14.10755,
+    "lng": 122.8847
+  },
+  {
+    "id": 27,
+    "name": "San Vicente Parochial School, Inc.",
+    "tag": "School",
+    "barangays": ["Silangan"],
+    "desc": "Parochial school in Barangay Silangan.",
+    "lat": 14.10593,
+    "lng": 122.87328
+  },
+  {
+    "id": 28,
+    "name": "San Vicente Kaanib Agriculture Cooperative",
+    "tag": "Agriculture",
+    "barangays": ["San Jose"],
+    "desc": "Agricultural cooperative registered at Purok 6, San Jose, not a single farm site. This approximate pin uses the San Jose barangay reference center, not a verified office location.",
+    "lat": 14.08074,
+    "lng": 122.86628
+  },
+  {
+    "id": 29,
+    "name": "Mananap Resort",
+    "tag": "Resort",
+    "barangays": ["Iraya Sur"],
+    "desc": "Resort in San Vicente, near the Mananap River. Pin is based on the supplied short Plus Code 3V84+GW and is approximate; verify the entrance before routing.",
+    "lat": 14.0664924,
+    "lng": 122.8574004
+  }
+]

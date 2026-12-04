@@ -1,0 +1,74 @@
+/* Quiet editorial landing layout: bone-white marble, bottle-green veining and botanical accents. */
+:root{--mint:#47745d}
+
+.stage{position:relative;isolation:isolate;overflow-x:clip;grid-template-columns:minmax(0,1fr) minmax(300px,360px) minmax(0,1fr);grid-template-areas:"intro phone features" ". hint .";column-gap:clamp(18px,3vw,48px);padding-inline:clamp(24px,5vw,76px)}
+.stage::before{content:"";position:absolute;z-index:-1;inset:10% 27% 8%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.28),rgba(243,240,231,0) 68%);pointer-events:none}
+.landing-intro{grid-area:intro}
+.landing-features{grid-area:features}
+.phone-slot{grid-area:phone;justify-self:center}
+.hint{grid-area:hint}
+
+.landing-copy{max-width:360px;align-self:center;opacity:1;transition:opacity .5s,visibility .5s;animation:landing-in 1s var(--ease) both}
+.landing-intro{justify-self:end;animation-delay:.15s}
+.landing-features{justify-self:start;animation-delay:.35s}
+@keyframes landing-in{from{opacity:0;transform:translateY(14px)}}
+html.map-open .landing-copy{opacity:0;visibility:hidden}
+
+.landing-eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:.8rem}
+.landing-copy h1,.landing-copy h2{font-family:var(--font-b);font-weight:600;line-height:1.04;letter-spacing:-.045em;color:var(--ink);text-wrap:balance}
+.landing-copy h1{font-size:clamp(2.35rem,4vw,3.7rem)}
+.landing-copy h2{font-size:clamp(1.65rem,2.3vw,2.35rem)}
+.landing-lead{margin-top:1rem;font-size:1rem;line-height:1.7;color:var(--ink-2);max-width:34ch}
+.landing-features .landing-lead{max-width:38ch}
+
+/* A small, restrained brand accent above the hero copy. */
+.landing-pin{display:block;width:36px;height:45px;margin-bottom:1.15rem;color:var(--mint);filter:drop-shadow(0 4px 8px rgba(28,66,45,.15));animation:pin-float 6s ease-in-out infinite}
+@keyframes pin-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+.landing-facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.landing-facts span{font-size:.8rem;padding:.38rem .82rem;border-radius:999px;color:var(--teal);border:1px solid rgba(23,67,48,.15);background:rgba(255,255,255,.78)}
+
+.landing-list{list-style:none;display:grid;gap:.95rem;margin-top:1.5rem}
+.landing-list li{display:grid;grid-template-columns:34px 1fr;gap:.8rem;align-items:start}
+.landing-list svg{width:34px;height:34px;padding:7px;border-radius:11px;fill:none;stroke:var(--mint);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;background:rgba(255,255,255,.78);box-shadow:0 2px 8px rgba(28,55,39,.06)}
+.landing-list b{display:block;color:var(--ink);font-weight:600;font-size:.96rem;line-height:1.3}
+.landing-list span{display:block;font-size:.85rem;line-height:1.5;color:var(--ink-2)}
+
+/* narrower screens: one column, top to bottom */
+@media (max-width:1099.98px){
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "phone" "hint" "features";row-gap:18px;padding-top:92px;padding-bottom:56px}
+  .landing-copy,.landing-intro,.landing-features{justify-self:center;max-width:36rem;width:100%}
+  .landing-lead,.landing-features .landing-lead{max-width:none}
+}
+@media (min-width:760px) and (max-width:1099.98px){.landing-list{grid-template-columns:1fr 1fr;column-gap:1.4rem}}
+@media (min-width:760px) and (max-width:1099.98px){
+  .stage{grid-template-columns:minmax(0,1fr) minmax(240px,270px);grid-template-areas:"intro phone" "features hint";align-content:start;row-gap:42px;padding:104px clamp(32px,5vw,64px) 48px}
+  .landing-copy,.landing-intro,.landing-features{width:100%;max-width:none}
+  .landing-intro{justify-self:end;max-width:360px}
+  .landing-features{justify-self:center;max-width:860px}
+  .landing-features .landing-lead{max-width:52ch}
+  .phone-slot{width:min(270px,32vw)}
+  .hint{max-width:22ch;justify-self:center}
+  .landing-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.5rem}
+}
+@media (min-width:1100px){
+  .landing-intro{max-width:390px}
+  .landing-copy h1{font-size:clamp(2.35rem,3.2vw,3rem)}
+}
+@media (prefers-reduced-motion:reduce){.landing-copy,.landing-pin{animation:none}}
+
+/* Bottle-green landing: bottle green base, bone-white text and soft bone glows. */
+body{color:var(--on-base);background-color:var(--base);background-image:radial-gradient(60% 55% at 50% 46%,rgba(243,240,231,.17),rgba(243,240,231,0) 70%),radial-gradient(45% 40% at 10% 8%,rgba(23,106,76,.6),rgba(23,106,76,0) 70%),radial-gradient(50% 45% at 92% 96%,rgba(23,106,76,.5),rgba(23,106,76,0) 70%);background-position:center;background-size:100% 100%;background-attachment:scroll;background-repeat:no-repeat}
+.topbar{color:var(--on-base)}
+.hint{color:var(--on-base-2)}
+.stage::before{background:radial-gradient(ellipse,rgba(243,240,231,.22),rgba(243,240,231,0) 66%);animation:glow-breathe 7s ease-in-out infinite}
+@keyframes glow-breathe{0%,100%{opacity:.7}50%{opacity:1}}
+.landing-copy{--mint:var(--bone)}
+.landing-eyebrow{color:var(--on-base-2)}
+.landing-copy h1,.landing-copy h2{color:var(--on-base);text-shadow:0 0 34px rgba(243,240,231,.3)}
+.landing-lead,.landing-list span{color:var(--on-base-2)}
+.landing-list b{color:var(--on-base)}
+.landing-pin{filter:drop-shadow(0 0 12px rgba(243,240,231,.6))}
+.landing-facts span{color:var(--on-base);border-color:rgba(243,240,231,.35);background:rgba(243,240,231,.08);box-shadow:0 0 16px -6px rgba(243,240,231,.45)}
+.landing-list svg{background:rgba(243,240,231,.1);box-shadow:0 0 18px -4px rgba(243,240,231,.45)}
+@media (prefers-reduced-motion:reduce){.stage::before{animation:none}}
